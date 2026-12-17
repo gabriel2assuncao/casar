@@ -1,0 +1,48 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Uma flor para Dauany</title>
+<meta name="claude:search" content="Uma flor animada feita de frases “eu te amo, Dauany” em vários idiomas, que se forma na tela escura e termina com um pedido carinhoso. Toque para ver de novo.">
+<style>:root{color-scheme:dark}html,body{margin:0;height:100%;overflow:hidden;background:#12040c;touch-action:manipulation}canvas{display:block;width:100%;height:100%;cursor:pointer}</style></head><body>
+<canvas id="c" aria-label="Flor formada pela frase Eu te amo Dauany em vários idiomas. Você vai casar comigo minha preta ♥"></canvas>
+<script>
+const F=["Eu te amo, Dauany","I love you, Dauany","Te amo, Dauany","Je t’aime, Dauany","Ti amo, Dauany","Ich liebe dich, Dauany","Ik hou van jou, Dauany","Jag älskar dig, Dauany","Jeg elsker dig, Dauany","Jeg elsker deg, Dauany","Minä rakastan sinua, Dauany","Ég elska þig, Dauany","Kocham cię, Dauany","Miluji tě, Dauany","Szeretlek, Dauany","Te iubesc, Dauany","Volim te, Dauany","Σ’ αγαπώ, Dauany","Я тебя люблю, Dauany","Я тебе кохаю, Dauany","Seni seviyorum, Dauany","أحبك يا Dauany","אני אוהב אותך, Dauany","دوستت دارم، Dauany","मैं तुमसे प्यार करता हूँ, Dauany","আমি তোমাকে ভালোবাসি, Dauany","நான் உன்னை காதலிக்கிறேன், Dauany","我爱你, Dauany","愛してるよ, Dauany","사랑해, Dauany","ฉันรักคุณ, Dauany","Anh yêu em, Dauany","Aku cinta kamu, Dauany","Mahal kita, Dauany","Nakupenda, Dauany","Ngiyakuthanda, Dauany","Ek is lief vir jou, Dauany","Mi amas vin, Dauany","T’estimo, Dauany","Quérote, Dauany","Maite zaitut, Dauany","Rohayhu, Dauany","Aloha au iā ‘oe, Dauany","Te amo, Dauany ♥"];
+const c=document.getElementById('c'),x=c.getContext('2d');
+let W,H,D,P=[],S={},t0=performance.now();
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function sprite(s,col){const k=s+col;if(S[k])return S[k];const o=document.createElement('canvas'),g=o.getContext('2d'),f='600 26px Georgia,serif';g.font=f;o.width=Math.ceil(g.measureText(s).width)+8;o.height=40;g.font=f;g.fillStyle=col;g.textBaseline='middle';g.fillText(s,4,20);return S[k]=o}
+const R=Math.random;
+function add(px,py,pz,col,size){const i=P.length;P.push({x:px,y:py,z:pz,s:sprite(F[i%F.length],col),h:size,sx:(R()-.5)*5,sy:(R()-.5)*5,sz:(R()-.5)*5,d:R()*2.5})}
+function build(){
+ P=[];
+ const cores=['#ff4f93','#ff6fa8','#ff8fbd','#ffb3d1','#e63a7c'];
+ [[5,.3,1.08],[5,.55,.84],[5,.78,.6],[4,1,.34]].forEach(([n,h,len],l)=>{
+  for(let p=0;p<n;p++){const a=p/n*6.283+l*.63;
+   const at=(u,v)=>{const w=Math.sin(Math.min(u*.93,1)*2.2)*3.6/n,an=a+v*w,rr=len*u;return[Math.cos(an)*rr,.05-h*u*u-l*.03,Math.sin(an)*rr]};
+   const put=(u,v,col)=>{const q=at(u,v),e=at(u,v-.12);add(...q,col,.038);P[P.length-1].e=e.map((n,i)=>n-q[i])};
+   for(let i=0;i<34;i++)put(.25+Math.sqrt(R())*.72,(R()-.5)*1.7,['#c92a68','#ff4f93','#ff77ad'][(p+l)%3]);
+   for(let i=0;i<15;i++){const v=(i/14-.5)*1.8;put(1-v*v*.18,v,'#ffd0e2')}}});
+ for(let i=0;i<110;i++){const u=i/110;add(Math.sin(u*3)*.06+(R()-.5)*.05,.05+u*1.8,(R()-.5)*.05,'#52e0a0',.048)}
+ for(const s of[-1,1])for(let i=0;i<60;i++){const u=R(),v=(R()-.5)*Math.sin(u*3.14)*.35;add(s*u*.75,(s<0?.85:1.1)-u*.35+v,v*.6,'#35c488',.045)}
+}
+function size(){D=Math.min(devicePixelRatio||1,2);W=c.width=innerWidth*D;H=c.height=innerHeight*D}
+addEventListener('resize',size);c.onclick=()=>t0=performance.now();
+const clamp=v=>Math.max(0,Math.min(1,v));
+function line(txt,y,px,a,col){x.globalAlpha=a;x.fillStyle=col;x.font=`italic ${px}px Georgia,serif`;x.textAlign='center';x.textBaseline='middle';const m=x.measureText(txt).width,k=Math.min(1,W*.9/m);x.font=`italic ${px*k}px Georgia,serif`;x.fillText(txt,W/2,y)}
+function draw(now){
+ const t=still?30:(now-t0)/1000,rot=still?0:t*.35,vert=H>W;
+ x.globalAlpha=1;x.fillStyle='#12040c';x.fillRect(0,0,W,H);
+ const esc=vert?Math.min(W*.52,H*.33):Math.min(W*.43,H*.27),cs=Math.cos(rot),sn=Math.sin(rot),tilt=.62,ct=Math.cos(tilt),st=Math.sin(tilt);
+ const Q=P.map(p=>{let k=clamp((t-p.d)/5);k=1-Math.pow(1-k,3);
+  const X=p.sx+(p.x-p.sx)*k,Y=p.sy+(p.y-p.sy)*k,Z=p.sz+(p.z-p.sz)*k,
+  a=X*cs-Z*sn,b=X*sn+Z*cs,y=Y*ct-b*st,z=Y*st+b*ct,f=4/(4+z);
+  let g=0;if(p.e){const ea=p.e[0]*cs-p.e[2]*sn,eb=p.e[0]*sn+p.e[2]*cs;g=Math.atan2((p.e[1]*ct-eb*st),ea);if(g>1.571)g-=3.1416;if(g<-1.571)g+=3.1416;g*=k}
+  return{p,z,f,g,X:W/2+a*esc*f,Y:H*(vert?.42:.4)+(y-.15)*esc*f}}).sort((a,b)=>b.z-a.z);
+ for(const q of Q){const h=q.p.h*esc*q.f*(vert?1.35:1.25),w=h*q.p.s.width/40;x.globalAlpha=clamp(.75-q.z*.3);x.save();x.translate(q.X,q.Y);x.rotate(q.g);x.drawImage(q.p.s,-w/2,-h/2,w,h);x.restore()}
+ const i=Math.floor(t/1.3)%F.length,u=(t/1.3)%1;
+ line(F[i],H*(vert?.08:.09),(vert?26:30)*D,still?1:clamp(Math.min(u,1-u)*5),'#ffd3e4');
+ const a=clamp((t-9)/2);
+ if(a){const baseY=H*(vert?.80:.86),gap=(vert?34:40)*D,fs=(vert?27:32)*D;
+  line('Você vai casar comigo',baseY,fs,a,'#fff');line('minha preta ♥',baseY+gap,fs,a,'#ff6fa8')}
+ requestAnimationFrame(draw)}
+size();build();requestAnimationFrame(draw);
+</script></body></html>
